@@ -4,10 +4,10 @@ Contributors: ashokrane, tychesoftwares
 Tags: packing slips, invoice, pdf invoice, delivery notes, woocommerce print invoice
 Requires at least: 6.0
 Requires PHP: 7.4
-Tested up to: 7.1.4
+Tested up to: 7.1.5
 WC requires at least: 5.0.0
-WC tested up to: 11.3.0
-Stable tag: 7.4.0
+WC tested up to: 11.3.1
+Stable tag: 7.4.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -250,6 +250,9 @@ When an order is refunded, the refunded amount is shown on the invoice, and you 
 This plugin communicates with our tracking server to send usage data **only** if the user has explicitly opted in to usage tracking. For detailed information about what is tracked, please refer to our [usage tracking documentation](https://www.tychesoftwares.com/docs/woocommerce-print-invoice-delivery-note/print-invoice-usage-trackings/).
 
 == Changelog ==
+
+= 7.4.1 - 30/11/2026
+* Fix - Excessive vertical spacing between product variation details in print invoices.
 
 = 7.4.0 - 17/11/2026
 * Fix - Japanese text is missing from PDF documents when a bold font is selected in the template settings.

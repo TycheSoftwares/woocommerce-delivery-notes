@@ -1,5 +1,8 @@
 *** Print Invoice & Delivery Notes for WooCommerce ***
 
+= 2026-11-30 - version 7.4.1
+* Fix - Excessive vertical spacing between product variation details in print invoices.
+
 = 2026-11-17 - version 7.4.0
 * Fix - Japanese text is missing from PDF documents when a bold font is selected in the template settings.
 * Fix - Print Order invoice can be accessed by unauthenticated users after an order is placed.
