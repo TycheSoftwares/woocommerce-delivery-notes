@@ -911,7 +911,7 @@ class Templates extends \Tyche\WCDN\Api\Api {
 
 				foreach ( $product_addons as $addon ) {
 					if ( 'file_upload' === $addon['type'] && $meta_field->key === $addon['name'] ) {
-						$value = wp_basename( $value );
+						$value = wp_basename( wp_strip_all_tags( $meta_field->display_value ) );
 						break;
 					}
 				}
@@ -976,12 +976,17 @@ class Templates extends \Tyche\WCDN\Api\Api {
 
 				if ( ! empty( $pif_fields ) && is_array( $pif_fields ) ) {
 					foreach ( $pif_fields as $pif_field ) {
-						if ( isset( $pif_field['title'], $pif_field['_value'] ) ) {
-							$meta[] = array(
-								'label' => wp_strip_all_tags( $pif_field['title'] ),
-								'value' => wp_strip_all_tags( $pif_field['_value'] ),
-							);
+						if ( ! isset( $pif_field['title'], $pif_field['_value'] ) ) {
+							continue;
 						}
+						$raw = $pif_field['_value'];
+						if ( is_array( $raw ) ) {
+							$raw = isset( $raw['name'] ) ? $raw['name'] : '';
+						}
+						$meta[] = array(
+							'label' => wp_strip_all_tags( $pif_field['title'] ),
+							'value' => wp_strip_all_tags( (string) $raw ),
+						);
 					}
 				}
 			}
